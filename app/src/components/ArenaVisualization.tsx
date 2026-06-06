@@ -18,7 +18,7 @@ function CourtBox({
 }) {
   return (
     <div
-      className={`rounded-xl p-4 text-center font-bold shadow-md transition-all duration-300 ${
+      className={`rounded-lg p-2 text-center font-semibold text-sm shadow transition-all duration-300 ${
         status === "available"
           ? "bg-green-100 border-2 border-green-500 text-green-700"
           : status === "booked"
@@ -39,15 +39,15 @@ export default function ArenaVisualization({
   getStatus,
 }: Props) {
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-6">
-      <h2 className="text-2xl font-bold mb-6">
+    <div className="bg-white rounded-2xl shadow-lg p-4 w-full max-w-md mx-auto">
+      <h2 className="text-lg font-bold mb-4 text-center">
         Arena Overlap Visualization
       </h2>
 
-      <div className="space-y-8">
+      <div className="space-y-4">
         {/* 7v7-A */}
         <div className="flex justify-center">
-          <div className="w-64">
+          <div className="w-44">
             <CourtBox
               name="7v7-A"
               status={getStatus(
@@ -58,7 +58,7 @@ export default function ArenaVisualization({
         </div>
 
         {/* 5v5-A + 5v5-B */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-2">
           <CourtBox
             name="5v5-A"
             status={getStatus(
@@ -90,7 +90,7 @@ export default function ArenaVisualization({
         </div>
 
         {/* 5v5-B + 5v5-C */}
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-2">
           <CourtBox
             name="5v5-B"
             status={getStatus(
@@ -108,7 +108,7 @@ export default function ArenaVisualization({
       </div>
 
       {/* Legend */}
-      <div className="mt-8 flex flex-wrap gap-4 text-sm font-medium">
+      <div className="mt-5 flex justify-center gap-3 text-xs font-medium">
         <div className="flex items-center gap-2">
           <div className="w-4 h-4 rounded bg-green-400"></div>
           Available
